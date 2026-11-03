@@ -10,3 +10,14 @@
 #   - licz sumę i liczbę ocen w dwóch zmiennych
 
 # TODO: Twój kod poniżej
+sum_ocen = 0
+liczba_ocen = 0
+temp =""
+while True:
+    temp = input("Podaj ocenę (Enter kończy): ")
+    if temp == "":
+        break
+    else:
+        sum_ocen += float(temp)
+        liczba_ocen += 1
+print(f"Średnia ocen: {sum_ocen/liczba_ocen:.2f}" if liczba_ocen > 0 else "Brak ocen")
