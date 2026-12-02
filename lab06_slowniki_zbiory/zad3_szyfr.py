@@ -14,3 +14,25 @@ ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 SHIFT = 3
 
 # TODO: Twój kod poniżej
+szyfr = {}
+deszyfr = {}
+
+for i in range(len(ALPHABET)):
+    litera = ALPHABET[i]
+    przesunieta = ALPHABET[(i + SHIFT) % 26]
+    szyfr[litera] = przesunieta
+    deszyfr[przesunieta] = litera
+
+# 2. Wczytanie trybu i tekstu
+tryb = input().strip().lower()
+tekst = input().lower()
+
+# 3. Wybór odpowiedniego słownika
+slownik = szyfr if tryb == "s" else deszyfr
+
+# 4. Szyfrowanie / deszyfrowanie znak po znaku
+wynik = ""
+for znak in tekst:
+    wynik += slownik.get(znak, znak)
+
+print(wynik)

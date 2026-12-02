@@ -8,3 +8,10 @@
 #     Tylko jednej z osób: Ala, Ola, Piotr     <- różnica symetryczna (^)
 
 # TODO: Twój kod poniżej
+osoba1 = set(input().split())
+osoba2 = set(input().split())
+
+print(f"Wspólni: {', '.join(sorted(osoba1 & osoba2))}")
+print(f"Wszyscy: {', '.join(sorted(osoba1 | osoba2))}")
+print(f"Tylko pierwszej osoby: {', '.join(sorted(osoba1 - osoba2))}")
+print(f"Tylko jednej z osób: {', '.join(sorted(osoba1 ^ osoba2))}")
