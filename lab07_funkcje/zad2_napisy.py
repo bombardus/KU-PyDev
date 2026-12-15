@@ -10,7 +10,7 @@ def normalize_spaces(text):
     'Ala ma kota'
     Wskazówka: text.split() bez argumentu dzieli po dowolnych białych znakach.
     """
-    raise NotImplementedError
+    return " ".join(text.split())
 
 
 def normalize_name(text):
@@ -22,7 +22,8 @@ def normalize_name(text):
     'Anna-Maria Nowak'
     Wskazówka: użyj normalize_spaces() i metody str.title().
     """
-    raise NotImplementedError
+    words = normalize_spaces(text)
+    return " ".join(word.title() for word in words.split())
 
 
 def is_palindrome(text):
@@ -32,9 +33,23 @@ def is_palindrome(text):
     True
     Wskazówka: char.isalpha(), text[::-1]
     """
-    raise NotImplementedError
+    filtered_text = ''.join(char.lower() for char in text if char.isalpha())
+    return filtered_text == filtered_text[::-1]
+
 
 
 def count_vowels(text):
     """Liczy samogłoski (także polskie: ą, ę, ó, y) bez względu na wielkość liter."""
-    raise NotImplementedError
+    return sum(1 for char in text if char.lower() in VOWELS)
+
+
+def main():
+    a=input("Podaj napis: ")
+    print("Napis po normalizacji spacji:", normalize_spaces(a))
+    print("Napis po normalizacji imienia i nazwiska:", normalize_name(a))
+    print("Czy napis jest palindromem:", is_palindrome(a))
+    print("Liczba samogłosek:", count_vowels(a))
+
+
+if __name__ == "__main__":
+    main()
